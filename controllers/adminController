@@ -1,0 +1,60 @@
+const User = require("../models/User");
+const Food = require("../models/Food");
+
+// ✅ GET ALL USERS
+const getUsers = async (req, res) => {
+  const users = await User.find().select("-password");
+  res.json(users);
+};
+
+// ✅ UPDATE USER ROLE
+const updateUserRole = async (req, res) => {
+  const { role } = req.body;
+
+  if (!["user", "client", "admin"].includes(role)) {
+    return res.status(400).json({ message: "Invalid role" });
+  }
+
+  const user = await User.findByIdAndUpdate(
+    req.params.id,
+    { role },
+    { new: true }
+  );
+
+  res.json(user);
+};
+
+// ✅ DELETE USER
+const deleteUser = async (req, res) => {
+  await User.findByIdAndDelete(req.params.id);
+  res.json({ message: "User deleted" });
+};
+
+// ✅ GET ALL FOOD
+const getFoods = async (req, res) => {
+  const foods = await Food.find().populate("client", "name email");
+  res.json(foods);
+};
+
+// ✅ UPDATE FOOD
+const updateFood = async (req, res) => {
+  const food = await Food.findByIdAndUpdate(req.params.id, req.body, {
+    new: true,
+  });
+  res.json(food);
+};
+
+// ✅ DELETE FOOD
+const deleteFood = async (req, res) => {
+  await Food.findByIdAndDelete(req.params.id);
+  res.json({ message: "Food deleted" });
+};
+
+module.exports = {
+  getUsers,
+  updateUserRole,
+  deleteUser,
+  getFoods,
+  updateFood,
+  deleteFood,
+};
