@@ -1,5 +1,5 @@
-const Restaurant = require("../models/Restaurant");
 const Food = require("../models/Food");
+const Restaurant = require("../models/Restaurant");
 
 // GET /api/restaurants
 exports.getAllRestaurants = async (req, res) => {
@@ -25,10 +25,13 @@ exports.getRestaurantById = async (req, res) => {
 // GET /api/restaurants/:id/menu
 exports.getRestaurantMenu = async (req, res) => {
   try {
-    const foods = await Food.find({ restaurant: req.params.id, available: true });
+    const foods = await Food.find({
+      restaurant: req.params.id,
+    });
+
     res.json(foods);
   } catch (err) {
-    res.status(500).json({ message: "Server error" });
+    res.status(500).json({ message: err.message });
   }
 };
 
